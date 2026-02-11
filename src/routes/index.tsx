@@ -1,28 +1,33 @@
 import { lazy } from 'react';
 import { RouteObject, Outlet } from 'react-router-dom';
 import AuthGuard from '../guards/auth-guard';
-import { DashboardLayout } from '../layouts/dashboard/dashboard-layout';
 import ServerError from '../ServerError';
 import NotFound from '../NotFound';
 import AuthLayout from '../layouts/auth/auth-layout';
+import MainLayout from '../layouts/main';
+import Category from '../modules/product/category';
 
-const LoginPage = lazy(() => import('../modules/auth/login'));
-const RegisterPage = lazy(() => import('../modules/auth/register'));
-const HomePage = lazy(() => import('../modules/home'));
+const LoginPage = lazy(() => import('../modules/user/login'));
+const RegisterPage = lazy(() => import('../modules/user/register'));
+const Home = lazy(() => import('../modules/home'));
 
 export const routes: RouteObject[] = [
   {
     element: (
       <AuthGuard>
-        <DashboardLayout>
+        <MainLayout>
           <Outlet />
-        </DashboardLayout>
+        </MainLayout>
       </AuthGuard>
     ),
     children: [
       {
         index: true,
-        element: <HomePage />,
+        element: <Home />,
+      },
+      {
+        path: '/product/categories',
+        element: <Category />,
       },
     ],
   },
@@ -34,7 +39,7 @@ export const routes: RouteObject[] = [
     ),
     children: [
       {
-        path: 'login',
+        path: 'auth/login',
         element: <LoginPage />,
       },
       {

@@ -1,9 +1,5 @@
-const HomePage = () => {
-  return (
-    <>
-      <div className="text-4xl text-black">Home Page</div>
-    </>
-  );
+const Home = () => {
+  return <h2>Home Page</h2>;
 };
 
-export default HomePage;
+export default Home;

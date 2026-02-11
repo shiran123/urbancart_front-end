@@ -1,0 +1,32 @@
+[
+  {
+    "menuTitle": "Settings",
+    "menu": [
+      {
+        "menuItem": "Product Configurations",
+        "subMenu": [
+          { "subMenuItem": "Categories", "link": "/product/categories" }
+        ]
+      },
+      {
+        "menuItem": "Price Configuration",
+        "subMenu": [
+          { "subMenuItem": "Add Price List", "link": "/" },
+          { "subMenuItem": "View Price Lists", "link": "/" }
+        ]
+      }
+    ]
+  },
+  {
+    "menuTitle": "Help",
+    "menu": [
+      {
+        "menuItem": "Customer Services",
+        "subMenu": [
+          { "subMenuItem": "Complains", "link": "" },
+          { "subMenuItem": "Contact Us", "link": "" }
+        ]
+      }
+    ]
+  }
+]

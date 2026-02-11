@@ -1,3 +1,61 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* @font-face {
+  font-family: 'Manrope';
+  src: url('../src/assets/fonts/Manrope-VariableFont_wght.ttf') format('ttf');
+  font-weight: normal;
+} */
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../src/assets/fonts/Manrope-Variable.woff2')
+      format('woff2-variations'),
+    url('../src/assets/fonts/Manrope-Variable.woff2') format('woff2');
+  font-weight: 200 800; /* Full range */
+  font-style: normal;
+}
+
+html {
+  font-size: 8px; /* Base mobile size (below 425px) */
+}
+
+/* Mobile L breakpoint (sm:425px) */
+@screen sm {
+  html {
+    font-size: 10px;
+  }
+}
+
+/* Tablet breakpoint (md:768px) */
+@screen md {
+  html {
+    font-size: 12px;
+  }
+}
+
+/* Desktop breakpoint (lg:1024px) */
+@screen lg {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Large desktop breakpoint (xl:1280px) */
+@screen xl {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Large desktop breakpoint (2xl:1536px) */
+@screen 2xl {
+  html {
+    font-size: 18px;
+  }
+}
+
+body {
+  @apply font-manrope;
+}
