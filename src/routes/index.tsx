@@ -14,17 +14,26 @@ const Home = lazy(() => import('../modules/home'));
 export const routes: RouteObject[] = [
   {
     element: (
-      <AuthGuard>
-        <MainLayout>
-          <Outlet />
-        </MainLayout>
-      </AuthGuard>
+      <MainLayout>
+        <Outlet />
+      </MainLayout>
     ),
     children: [
       {
         index: true,
         element: <Home />,
       },
+    ],
+  },
+  {
+    element: (
+      <AuthGuard adminCheck>
+        <MainLayout>
+          <Outlet />
+        </MainLayout>
+      </AuthGuard>
+    ),
+    children: [
       {
         path: '/product/categories',
         element: <Category />,

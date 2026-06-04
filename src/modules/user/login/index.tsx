@@ -2,10 +2,10 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import loginImage from '../../../assets/images/login.png';
 import LabeledInput from '../../../components/form-items/labeled-input';
 import { LoginFormData } from '../types/user-types';
-import Button from '../../../components/form-items/button';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { loginValidationSchema } from './login-validation-schema';
+import Button from '../../../components/common/button';
 // import { useAuth } from '../../../hooks/useAuth';
 
 const Login = () => {

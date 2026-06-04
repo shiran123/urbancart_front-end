@@ -1,6 +1,7 @@
 [
   {
     "menuTitle": "Settings",
+    "authenticated": true,
     "menu": [
       {
         "menuItem": "Product Configurations",

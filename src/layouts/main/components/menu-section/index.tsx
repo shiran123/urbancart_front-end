@@ -4,12 +4,15 @@ import MenuItem, { MenuItemDTO } from '../menu-item';
 type menuSectionProps = {
   title: string;
   items: MenuItemDTO[];
+  visible?: boolean;
 };
 
 const MenuSection: FC<menuSectionProps> = ({
   title,
   items,
+  visible = true,
 }: menuSectionProps) => {
+  if (!visible) return null;
   return (
     <div className="flex flex-col">
       <h2 className="mx-2 my-2 text-2xl font-semibold">{title}</h2>
@@ -22,6 +25,7 @@ const MenuSection: FC<menuSectionProps> = ({
           onClick={item.onClick}
         />
       ))}
+      <hr className="my-1" />
     </div>
   );
 };

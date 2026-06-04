@@ -1,0 +1,12 @@
+export const CREATE_PRODUCT_CATEGORY = '_createProductCategory';
+export const CREATE_PRODUCT_CATEGORY_SUCCESS = '_createProductCategorySuccess';
+export const CREATE_PRODUCT_CATEGORY_FAIL = '_createProductCategoryFail';
+export const LIST_PRODUCT_CATEGORIES = '_listProductCategories';
+export const LIST_PRODUCT_CATEGORIES_SUCCESS = '_listProductCategoriesSuccess';
+export const LIST_PRODUCT_CATEGORIES_FAIL = '_listProductCategoriesFail';
+export const UPDATE_PRODUCT_CATEGORY = '_updateProductCategory';
+export const UPDATE_PRODUCT_CATEGORY_SUCCESS = '_updateProductCategorySuccess';
+export const UPDATE_PRODUCT_CATEGORY_FAIL = '_updateProductCategoryFail';
+export const DELETE_PRODUCT_CATEGORY = '_deleteProductCategory';
+export const DELETE_PRODUCT_CATEGORY_SUCCESS = '_deleteProductCategorySuccess';
+export const DELETE_PRODUCT_CATEGORY_FAIL = '_deleteProductCategoryFail';

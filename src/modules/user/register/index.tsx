@@ -2,10 +2,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import registerImage from '../../../assets/images/register.png';
 import LabeledInput from '../../../components/form-items/labeled-input';
 import { RegisterFormData } from '../types/user-types';
-import Button from '../../../components/form-items/button';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { registerValidationSchema } from './register-validation-schema';
+import Button from '../../../components/common/button';
 
 const Register = () => {
   const navigate = useNavigate();

@@ -15,9 +15,11 @@ import {
 import MenuSection from './components/menu-section';
 import menu from '../../configurations/main-menu-configuration.json';
 import { useNavigate } from 'react-router-dom';
+import { useKeycloak } from '@react-keycloak/web';
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   const navigate = useNavigate();
+  const { keycloak, initialized } = useKeycloak();
   const sideMenu = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState<number>(1);
   const activeMenu = useRef<any | undefined>(undefined);
@@ -36,6 +38,11 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
     func();
     setStep(1);
   };
+  // useEffect(() => {
+  //   if (initialized && keycloak.authenticated) {
+  //     console.log('Token:', keycloak.token);
+  //   }
+  // }, [initialized, keycloak.authenticated]);
   return (
     <div className="bg-grayx">
       <div
@@ -53,6 +60,14 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
                 return (
                   <div key={x.menuTitle}>
                     <MenuSection
+                      visible={
+                        x.authenticated
+                          ? keycloak.authenticated &&
+                            keycloak.hasRealmRole('admin')
+                            ? true
+                            : false
+                          : true
+                      }
                       title={x.menuTitle}
                       items={x.menu.map((y) => {
                         return {
@@ -65,7 +80,6 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
                         };
                       })}
                     />
-                    <hr className="my-1" />
                   </div>
                 );
               })}
@@ -107,7 +121,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         </span>
       </div>
       <div className="text-4xl h-screen flex flex-col">
-        <header className=" h-12 mb-1 bg-white flex items-center justify-between">
+        <header className=" h-16 text-black flex items-center justify-between bg-[#dde0e4] px-2">
           <div className="flex items-center">
             <IoMenu
               className="hover:cursor-pointer"
@@ -131,7 +145,8 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
               </span>
             </div>
             <div className="flex">
-              <CgProfile />
+              <CgProfile onClick={() => keycloak.login()} />
+              <CgProfile onClick={() => keycloak.logout()} />
             </div>
           </div>
         </header>

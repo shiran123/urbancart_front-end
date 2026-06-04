@@ -38,10 +38,12 @@ const Modal: React.FC<ModalProps> = ({
       >
         <section className="flex justify-between items-center text-3xl font-medium">
           <div className="flex items-center gap-1">
-            {icon}
+            <span className="text-5xl">{icon}</span>
             <h1>{title}</h1>
           </div>
-          <AiOutlineCloseSquare onClick={onClose} />
+          <span className="text-5xl">
+            <AiOutlineCloseSquare onClick={onClose} />
+          </span>
         </section>
         <hr className="bg-gray-300 h-1" />
         <section>{children}</section>

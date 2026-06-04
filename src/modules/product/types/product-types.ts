@@ -1,3 +1,5 @@
+import { sort } from '../../../types/common-types';
+
 export type Product = {
   productKey?: number;
   productCode: string;
@@ -13,6 +15,36 @@ export type ProductCategory = {
   productCategoryName: string;
   productCategoryDescription?: string;
 };
+
+export type ProductCategoryDTO = Omit<ProductCategory, 'productCategotyKey'>;
+
+export type ProductCategoryProps = {
+  categoryKey?: ProductCategory['productCategotyKey'];
+  categoryCode: ProductCategory['productCategoryCode'];
+  categoryName: ProductCategory['productCategoryName'];
+  categoryDescription: ProductCategory['productCategoryDescription'];
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+export type ListProductCategoryDTO = {
+  page: number;
+  limit: number;
+  filters: Record<string, any>;
+};
+
+export type UpdateProductCategoryDTO = {
+  categoryKey: ProductCategory['productCategotyKey'];
+  categoryCode: ProductCategory['productCategoryCode'];
+  categoryName: ProductCategory['productCategoryName'];
+  categoryDescription: ProductCategory['productCategoryDescription'];
+};
+
+export type DeleteProductCategoryDTO = {
+  categoryKey: ProductCategory['productCategotyKey'];
+};
+
+export type TypicalDTO = Record<string, string | number | boolean | undefined>;
 
 export type productSubCategory = {
   productSubCategoryKey?: number;
