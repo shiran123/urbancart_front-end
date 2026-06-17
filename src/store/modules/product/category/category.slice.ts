@@ -114,7 +114,7 @@ const productCategorySlice = createSlice({
       .addCase(
         updateProductCategorySuccess,
         (state, action: PayloadAction<ApiSuccess<any>>) => {
-          console.log({ Success_Payload: action.payload });
+          // console.log({ Success_Payload: action.payload });
           state.updateProductCategory = {
             // ...state.updateProductCategory,
             loading: false,

@@ -55,11 +55,15 @@ const Category = () => {
     show: false,
     message: undefined,
   });
+  const [deleteWarningAlert, setDeleteWarningAlert] = useState<AlertDTO>({
+    show: false,
+    message: undefined,
+  });
   const [operator, setOperator] = useState<formModelOperator>({
     status: false,
     type: null,
   });
-  const columns = useColumnConfiguration(setOperator);
+  const columns = useColumnConfiguration(setOperator, setDeleteWarningAlert);
   const {
     handleSubmit,
     register,
@@ -106,6 +110,7 @@ const Category = () => {
                 type: null,
                 initialValues: undefined,
               });
+              setDeleteWarningAlert({ show: false, message: undefined });
               setSuccessAlert({
                 show: true,
                 message: 'Product category deleted successfully',
@@ -340,6 +345,32 @@ const Category = () => {
               label: 'Cancel',
               onClick() {
                 setFailAlert({ show: false, message: undefined });
+              },
+            },
+          }}
+        />
+      )}
+      {deleteWarningAlert.show && (
+        <Alert
+          type={AlertType.WARNING}
+          config={{
+            message: deleteWarningAlert.message,
+            process: {
+              label: 'Delete',
+              onClick() {
+                setOperator({
+                  status: true,
+                  type: 'delete',
+                  initialValues: {
+                    productCategoryKey: deleteWarningAlert.data.categoryKey,
+                  },
+                });
+              },
+            },
+            cancel: {
+              label: 'Cancel',
+              onClick() {
+                setDeleteWarningAlert({ show: false, message: undefined });
               },
             },
           }}

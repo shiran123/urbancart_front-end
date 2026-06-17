@@ -1,4 +1,10 @@
-import { cloneElement, ReactElement, useEffect, useRef } from 'react';
+import {
+  cloneElement,
+  ReactElement,
+  useCallback,
+  useEffect,
+  useRef,
+} from 'react';
 import { MdOutlineArrowLeft } from 'react-icons/md';
 import { twMerge } from 'tailwind-merge';
 
@@ -9,7 +15,7 @@ export type QiElementType = {
 
 type QiProps = {
   icon: ReactElement<QiElementType>;
-  comp: ReactElement;
+  comp: (func: () => void) => ReactElement;
   arrowPosition?: 'top' | 'bottom' | 'left' | 'right';
   arrowColor?: string;
 };
@@ -21,18 +27,19 @@ export const useQi = ({
   arrowColor = 'text-slate-50',
 }: QiProps) => {
   const qiRef = useRef<HTMLDivElement | null>(null);
-  const closeQi = () => {
+  const closeQi = useCallback(() => {
+    console.log('closeQi');
     if (qiRef.current) {
       qiRef.current.classList.remove('visible');
       qiRef.current.classList.add('hidden');
     }
-  };
-  const openQi = () => {
+  }, []);
+  const openQi = useCallback(() => {
     if (qiRef.current) {
       qiRef.current.classList.remove('hidden');
       qiRef.current.classList.add('visible');
     }
-  };
+  }, []);
   const container = (
     <div>
       <span>{icon}</span>
@@ -44,7 +51,7 @@ export const useQi = ({
               size={40}
             />
           )}
-          {comp}
+          {comp(closeQi)}
         </div>
       </div>
     </div>

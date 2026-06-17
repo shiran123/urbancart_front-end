@@ -46,4 +46,5 @@ export interface AlertProps<T extends AlertType> {
 export type AlertDTO = {
   show: boolean;
   message: string | undefined;
+  data?: any;
 };
