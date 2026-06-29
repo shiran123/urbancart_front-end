@@ -6,14 +6,18 @@ export type TablePaginationConfig = {
   noOfPages: number;
   getPaginationUpdate: (obj: Record<string, any>) => void;
   limit: number;
+  configCurrentPage: number;
 };
 
 const TablePagination: FC<TablePaginationConfig> = ({
   noOfPages,
   getPaginationUpdate,
   limit = 10,
+  configCurrentPage,
 }) => {
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [currentPage, setCurrentPage] = useState<number>(
+    configCurrentPage ?? 1
+  );
   const [noOfRowsPerPage, setnoOfRowsPerPage] = useState<number>(limit);
   const isFirstRender = useRef<boolean>(true);
 

@@ -7,9 +7,14 @@ import { twMerge } from 'tailwind-merge';
 export type TableHeaderProps = {
   columns: Column[];
   getUpdates: (obj: Record<string, any>) => void;
+  showSortIcons: boolean;
 };
 
-const TableHeader: FC<TableHeaderProps> = ({ columns, getUpdates }) => {
+const TableHeader: FC<TableHeaderProps> = ({
+  columns,
+  getUpdates,
+  showSortIcons,
+}) => {
   const [sort, setSort] = useState<SortConfig | undefined>(undefined);
   const onSort = (sc: SortConfig) => {
     if (sc.order === undefined) setSort(undefined);
@@ -41,26 +46,29 @@ const TableHeader: FC<TableHeaderProps> = ({ columns, getUpdates }) => {
               className={twMerge('flex items-center gap-1', column.labelStyles)}
             >
               {column.label}
-              <span
-                className={twMerge(
-                  column.sorting ? 'visible' : 'hidden',
-                  'cursor-pointer'
-                )}
-                onClick={() =>
-                  onSort({
-                    field: column.key,
-                    order: sortLogicHandler(column.key),
-                  })
-                }
-              >
-                {sort?.field === column.key && sort?.order === Sort.ASC ? (
-                  <BsSortAlphaDown className="text-blue-600" />
-                ) : sort?.field === column.key && sort?.order === Sort.DESC ? (
-                  <BsSortAlphaUp className="text-blue-600" />
-                ) : (
-                  <BsSortAlphaDown />
-                )}
-              </span>
+              {showSortIcons && (
+                <span
+                  className={twMerge(
+                    column.sorting ? 'visible' : 'hidden',
+                    'cursor-pointer'
+                  )}
+                  onClick={() =>
+                    onSort({
+                      field: column.key,
+                      order: sortLogicHandler(column.key),
+                    })
+                  }
+                >
+                  {sort?.field === column.key && sort?.order === Sort.ASC ? (
+                    <BsSortAlphaDown className="text-blue-600" />
+                  ) : sort?.field === column.key &&
+                    sort?.order === Sort.DESC ? (
+                    <BsSortAlphaUp className="text-blue-600" />
+                  ) : (
+                    <BsSortAlphaDown />
+                  )}
+                </span>
+              )}
             </div>
           </th>
         ))}

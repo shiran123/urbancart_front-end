@@ -195,6 +195,10 @@ const Category = () => {
           limit={listProductCategoriesState.data?.meta?.limit}
           receiveUpdates={(obj) => modifyFilters(obj)}
           total={listProductCategoriesState.data?.meta?.total}
+          noDataClearFiltersHandler={() => {
+            dispatch(setProductCategoryFilters({}));
+          }}
+          configCurrentPage={listProductCategoriesState.data?.meta?.page}
         />
       </section>
       <Modal

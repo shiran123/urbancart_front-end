@@ -16,6 +16,8 @@ type TableProps = {
   receiveUpdates: (obj: Record<string, any>) => void;
   limit: TablePaginationConfig['limit'];
   total: number;
+  noDataClearFiltersHandler: () => void;
+  configCurrentPage: number;
 };
 
 const Table: FC<TableProps> = ({
@@ -26,6 +28,8 @@ const Table: FC<TableProps> = ({
   receiveUpdates,
   limit,
   total,
+  noDataClearFiltersHandler,
+  configCurrentPage,
 }) => {
   const [tableUpdates, setTableUpdates] = useState<Record<string, any>>({});
   useEffect(() => {
@@ -33,22 +37,38 @@ const Table: FC<TableProps> = ({
   }, [tableUpdates]);
   return (
     <div className="w-[80%] mx-auto my-2">
-      <h1 className="text-right text-base">{total} records available</h1>
+      <h1 className="text-right text-base">
+        {data.length > 0 ? total : 0} records available
+      </h1>
       <table className="block w-full text-sm text-left rtl:text-right text-body border">
         <TableHeader
           columns={columns}
-          getUpdates={(obj) => setTableUpdates((prev) => ({ ...prev, ...obj }))}
+          getUpdates={(obj) =>
+            setTableUpdates((prev) => ({
+              ...prev,
+              ...obj,
+              currentPage: configCurrentPage,
+            }))
+          }
+          showSortIcons={data.length > 0}
         />
-        <TableBody columns={columns} data={data} />
+        <TableBody
+          columns={columns}
+          data={data}
+          noDataClearFiltersHandler={noDataClearFiltersHandler}
+        />
         {footer && <TableFooter />}
       </table>
-      <TablePagination
-        noOfPages={noOfPages}
-        getPaginationUpdate={(obj) =>
-          setTableUpdates((prev) => ({ ...prev, ...obj }))
-        }
-        limit={limit}
-      />
+      {data.length > 0 && (
+        <TablePagination
+          noOfPages={noOfPages}
+          getPaginationUpdate={(obj) =>
+            setTableUpdates((prev) => ({ ...prev, ...obj }))
+          }
+          limit={limit}
+          configCurrentPage={configCurrentPage}
+        />
+      )}
     </div>
   );
 };
