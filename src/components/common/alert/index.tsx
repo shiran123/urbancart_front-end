@@ -39,21 +39,30 @@ function Alert<T extends AlertType>({ type, config }: AlertProps<T>) {
     },
   };
   return (
-    <div className="absolute m-auto top-0 bottom-0 left-0 right-0 p-2 flex flex-col items-center justify-between w-[30rem] h-[15rem] bg-gray-100 rounded-xl">
-      <div className="flex flex-col items-center mt-2">
-        {settings[type].icon}
-        <p>{settings[type].title}</p>
-        <p className="text-2xl mt-4">{config.message}</p>
-      </div>
-      <div className="flex items-center justify-between">
-        <Button {...config.process} className="w-40 text-xl" variant="Ghost" />
-        {(config as any).cancel && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+      <div
+        className="p-2 flex flex-col items-center justify-between w-[30rem] h-[15rem] bg-gray-100 rounded-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex flex-col items-center mt-2">
+          {settings[type].icon}
+          <p>{settings[type].title}</p>
+          <p className="text-2xl mt-4">{config.message}</p>
+        </div>
+        <div className="flex items-center justify-between">
           <Button
-            {...(config as any).cancel}
+            {...config.process}
             className="w-40 text-xl"
             variant="Ghost"
           />
-        )}
+          {(config as any).cancel && (
+            <Button
+              {...(config as any).cancel}
+              className="w-40 text-xl"
+              variant="Ghost"
+            />
+          )}
+        </div>
       </div>
     </div>
   );
